@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Solar System VR</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="script/aframe.min.js"></script>
+    <style>
+      body { margin: 0; }
+    </style>
+  </head>
+  <body>
+    <a-scene>
+      <!-- Star background -->
+      <a-sky src="texture/2k_stars_milky_way.jpg" rotation="0 -90 0"></a-sky>
+
+      <!-- [FIX 3] Point light at Sun position for realistic illumination -->
+      <a-light type="ambient" intensity="0.15"></a-light>
+      <a-light type="point" position="0 1.6 0" intensity="2.5" distance="60" decay="1"></a-light>
+
+      <!-- Sun (no self-rotation animation needed — it's a light source) -->
+      <a-entity id="sun-orbit">
+        <a-sphere position="0 1.6 0" radius="2" src="texture/2k_sun.jpg"
+          material="shader: flat">
+        </a-sphere>
+      </a-entity>
+
+      <!-- Mercury -->
+      <a-entity id="mercury-orbit" rotation="0 0 0"
+        animation="property: rotation; to: 0 360 0; loop: true; dur: 4000; easing: linear">
+        <!-- [FIX 4] Self-rotation -->
+        <a-sphere position="4 1.6 0" radius="0.2" src="texture/2k_mercury.jpg"
+          animation__spin="property: rotation; to: 0 360 0; loop: true; dur: 10000; easing: linear">
+        </a-sphere>
+      </a-entity>
+
+      <!-- Venus -->
+      <a-entity id="venus-orbit" rotation="0 0 0"
+        animation="property: rotation; to: 0 360 0; loop: true; dur: 7000; easing: linear">
+        <!-- [FIX 4] Self-rotation (Venus rotates retrograde, hence negative) -->
+        <a-sphere position="6 1.6 0" radius="0.35" src="texture/2k_venus_surface.jpg"
+          animation__spin="property: rotation; to: 0 -360 0; loop: true; dur: 24000; easing: linear">
+        </a-sphere>
+      </a-entity>
+
+      <!-- Earth -->
+      <a-entity id="earth-orbit" rotation="0 0 0"
+        animation="property: rotation; to: 0 360 0; loop: true; dur: 10000; easing: linear">
+        <!-- [FIX 4] Self-rotation -->
+        <a-sphere position="8 1.6 0" radius="0.38" src="texture/2k_earth_daymap.jpg"
+          animation__spin="property: rotation; to: 0 360 0; loop: true; dur: 3000; easing: linear">
+        </a-sphere>
+
+        <!-- [FIX 1] Moon orbit: position anchored at Earth's sphere position so it pivots around Earth, not the scene origin -->
+        <a-entity id="moon-orbit" position="8 1.6 0" rotation="0 0 0"
+          animation="property: rotation; to: 0 360 0; loop: true; dur: 2700; easing: linear">
+          <!-- [FIX 4] Moon self-rotation (tidally locked — same period as orbit) -->
+          <a-sphere position="0.7 0 0" radius="0.1" src="texture/2k_moon.jpg"
+            animation__spin="property: rotation; to: 0 360 0; loop: true; dur: 2700; easing: linear">
+          </a-sphere>
+        </a-entity>
+      </a-entity>
+
+      <!-- Mars -->
+      <a-entity id="mars-orbit" rotation="0 0 0"
+        animation="property: rotation; to: 0 360 0; loop: true; dur: 15000; easing: linear">
+        <!-- [FIX 4] Self-rotation -->
+        <a-sphere position="10 1.6 0" radius="0.28" src="texture/2k_mars.jpg"
+          animation__spin="property: rotation; to: 0 360 0; loop: true; dur: 3100; easing: linear">
+        </a-sphere>
+      </a-entity>
+
+      <!-- Jupiter -->
+      <a-entity id="jupiter-orbit" rotation="0 0 0"
+        animation="property: rotation; to: 0 360 0; loop: true; dur: 20000; easing: linear">
+        <!-- [FIX 4] Self-rotation (Jupiter rotates very fast) -->
+        <a-sphere position="13 1.6 0" radius="0.9" src="texture/2k_jupiter.jpg"
+          animation__spin="property: rotation; to: 0 360 0; loop: true; dur: 1200; easing: linear">
+        </a-sphere>
+      </a-entity>
+
+      <!-- Saturn -->
+      <a-entity id="saturn-orbit" rotation="0 0 0"
+        animation="property: rotation; to: 0 360 0; loop: true; dur: 25000; easing: linear">
+        <!-- [FIX 4] Self-rotation -->
+        <a-sphere position="16 1.6 0" radius="0.75" src="texture/2k_saturn.jpg"
+          animation__spin="property: rotation; to: 0 360 0; loop: true; dur: 1400; easing: linear">
+        </a-sphere>
+        <!-- [FIX 2] Ring position is now relative (0 0 0) so it moves with Saturn -->
+        <!-- [FIX 2] Rotation changed from 90 0 0 to 63 0 0 for realistic ~27° axial tilt -->
+        <a-ring position="16 1.6 0" rotation="63 0 0"
+          radius-inner="1" radius-outer="1.8"
+          src="texture/2k_saturn_ring_alpha.png"
+          material="side: double; transparent: true;">
+        </a-ring>
+      </a-entity>
+
+      <!-- Uranus -->
+      <a-entity id="uranus-orbit" rotation="0 0 0"
+        animation="property: rotation; to: 0 360 0; loop: true; dur: 30000; easing: linear">
+        <!-- [FIX 4] Self-rotation (Uranus is nearly sideways — tilted ~98°) -->
+        <a-sphere position="19 1.6 0" radius="0.5" src="texture/2k_uranus.jpg"
+          animation__spin="property: rotation; to: 0 -360 0; loop: true; dur: 4200; easing: linear">
+        </a-sphere>
+      </a-entity>
+
+      <!-- Neptune -->
+      <a-entity id="neptune-orbit" rotation="0 0 0"
+        animation="property: rotation; to: 0 360 0; loop: true; dur: 35000; easing: linear">
+        <!-- [FIX 4] Self-rotation -->
+        <a-sphere position="22 1.6 0" radius="0.48" src="texture/2k_neptune.jpg"
+          animation__spin="property: rotation; to: 0 360 0; loop: true; dur: 3800; easing: linear">
+        </a-sphere>
+      </a-entity>
+
+      <!-- Camera -->
+      <a-entity camera look-controls wasd-controls position="0 1.6 30"></a-entity>
+    </a-scene>
+  </body>
+</html>
